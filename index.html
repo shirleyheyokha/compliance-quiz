@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heyokha 2026 Compliance Training — Online Quiz</title>
+<style>
+  :root {
+    --navy:#1F2E54; --navy2:#2A3D6B; --accent:#C53D43; --gold:#B89A3E;
+    --bg:#F7F9FC; --white:#FFFFFF; --text:#1A1A1A; --muted:#5A6478;
+    --green:#2ECC71; --red:#D7263D; --border:#E2E8F0; --butter:#FBF0D0;
+    --lav:#E8E4F3; --lavD:#8B7BB8; --peach:#F8E1CD; --peachD:#C8804A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  .hero{background:linear-gradient(135deg,#1F2E54 0%,#2A3D6B 100%);color:var(--white);padding:36px 0}
+  .hero .inner{max-width:1000px;margin:0 auto;padding:0 24px}
+  .hero .eyebrow{color:var(--butter);letter-spacing:6px;font-size:11px;font-weight:700;margin-bottom:6px}
+  .hero h1{margin:0 0 6px;font-size:30px;font-weight:700;font-family:Georgia,serif}
+  .hero .sub{color:#CADCFC;font-size:15px;font-style:italic}
+  .container{max-width:1000px;margin:0 auto;padding:24px}
+  .card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:22px 26px;margin-bottom:16px}
+  .card h2{margin:0 0 12px;font-size:18px;color:var(--navy)}
+  .card p{margin:6px 0;color:var(--text);font-size:14px}
+  label.field{display:block;font-weight:600;font-size:13px;color:var(--navy);margin-bottom:6px}
+  input[type="text"],input[type="email"],select{width:100%;font-size:15px;padding:10px 12px;border:1px solid var(--border);border-radius:6px;font-family:inherit}
+  input:focus,select:focus{outline:none;border-color:var(--lavD);box-shadow:0 0 0 3px rgba(139,123,184,0.15)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:600px){.grid2{grid-template-columns:1fr}}
+  .qcard{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--lavD);border-radius:10px;padding:18px 22px 14px;margin-bottom:12px}
+  .qcard .qnum{font-size:11px;font-weight:700;letter-spacing:4px;color:var(--lavD);margin-bottom:6px}
+  .qcard .qtext{font-weight:600;font-size:15.5px;color:var(--navy);margin-bottom:14px;line-height:1.45}
+  .opt{display:flex;align-items:flex-start;padding:9px 12px;border:1px solid var(--border);border-radius:6px;margin-bottom:6px;cursor:pointer;transition:background .12s,border-color .12s}
+  .opt:hover{background:#F1F6FB}
+  .opt input{margin:4px 12px 0 0;cursor:pointer}
+  .opt .letter{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;background:var(--navy);color:var(--white);font-size:12px;font-weight:700;border-radius:50%;margin-right:10px;flex-shrink:0}
+  .opt label{cursor:pointer;flex:1;font-size:14.5px;color:var(--text)}
+  .opt.selected{border-color:var(--lavD);background:#F2EEF9}
+  .opt.correct{border-color:var(--green);background:#E6F4EA}
+  .opt.correct .letter{background:var(--green)}
+  .opt.picked-right{border-color:var(--green);background:#E6F4EA}
+  .opt.picked-right .letter{background:var(--green)}
+  .opt.picked-wrong{border-color:var(--red);background:#FBEAEC}
+  .opt.picked-wrong .letter{background:var(--red)}
+  .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;padding:3px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+  .badge.tick{background:var(--green);color:#fff}
+  .badge.cross{background:var(--red);color:#fff}
+  .review{margin-top:14px;padding:14px 16px;border-radius:6px;background:var(--navy);color:var(--white);font-size:13.5px;font-style:italic;line-height:1.5;display:none}
+  .review .label{font-style:normal;font-weight:700;color:var(--butter);letter-spacing:3px;font-size:11px;display:block;margin-bottom:4px}
+  .qcard.reviewed-pass .review{display:block}
+  .actions{background:var(--navy);color:var(--white);padding:24px 26px;border-radius:10px;text-align:center}
+  .actions p{margin:6px 0 14px;font-size:14px;color:#CADCFC}
+  button{font-family:inherit;font-size:15px;font-weight:700;padding:12px 26px;border-radius:6px;cursor:pointer;border:none}
+  .btn-primary{background:var(--butter);color:var(--navy);border:1px solid var(--gold)}
+  .btn-primary:hover{background:#FBEBB5}
+  .btn-secondary{background:transparent;color:var(--butter);border:1px solid var(--butter);margin-left:10px}
+  .btn-secondary:hover{background:rgba(251,240,208,0.1)}
+  .scorecard{text-align:center;padding:30px 24px;border-radius:10px;margin-bottom:18px}
+  .scorecard.pass{background:var(--green);color:var(--white)}
+  .scorecard.fail{background:var(--red);color:var(--white)}
+  .scorecard .big{font-size:60px;font-weight:800;line-height:1;margin:8px 0}
+  .scorecard .label{font-size:14px;letter-spacing:6px;font-weight:700;opacity:0.85}
+  .scorecard .verdict{font-size:22px;font-weight:700;margin-top:10px}
+  .scorecard .note{font-size:14px;margin-top:8px;opacity:0.95}
+  .footer{color:var(--muted);font-size:12px;text-align:center;padding:22px 0 0}
+  .err{background:#FBEAEC;color:var(--red);padding:12px 16px;border-radius:6px;margin-bottom:14px;display:none;font-size:14px}
+  .err.show{display:block}
+  .result{display:none} .result.show{display:block}
+  .section-divider{display:flex;align-items:center;margin:20px 0 12px;color:var(--navy);font-weight:700;letter-spacing:3px;font-size:13px}
+  .section-divider .swatch{width:14px;height:14px;background:var(--peachD);border-radius:3px;margin-right:10px}
+  .section-divider.reg .swatch{background:var(--lavD)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 20px;border-radius:8px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,0.3);max-width:90%;text-align:center;z-index:9999;display:none}
+  .toast.show{display:block;animation:slideUp .35s ease}
+  @keyframes slideUp{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+  .toast strong{color:var(--butter)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="hero">
+  <div class="inner">
+    <div class="eyebrow">HEYOKHA BROTHERS LIMITED</div>
+    <h1>2026 Compliance Training — Online Quiz</h1>
+    <div class="sub">15 questions · pass mark 10 / 15 · email your result to Compliance to log completion</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Step 1 — Your details</h2>
+    <form id="quizForm" autocomplete="off" novalidate>
+      <div class="grid2">
+        <div><label class="field" for="staffName">Full name *</label><input type="text" id="staffName" required></div>
+        <div><label class="field" for="staffEmail">Heyokha email *</label><input type="email" id="staffEmail" required></div>
+        <div><label class="field" for="staffOffice">Office</label>
+          <select id="staffOffice"><option>Hong Kong</option><option>Indonesia (Jakarta)</option><option>Other / remote</option></select>
+        </div>
+        <div><label class="field" for="staffFunction">Function</label>
+          <select id="staffFunction"><option>Front office / investment / analyst</option><option>Relationship management</option><option>Compliance</option><option>Operations / back office</option><option>Accounting / finance</option><option>HR / administration</option><option>MIC</option><option>Other</option></select>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Step 2 — Answer all 15 questions</h2>
+    <p>Read each question carefully and choose the BEST answer. You may take this quiz multiple times.</p>
+  </div>
+
+  <div id="errBanner" class="err">Please complete all 15 questions and your name + email before submitting.</div>
+
+  <div id="questionsHolder"></div>
+
+  <div class="actions">
+    <p>By submitting, you confirm you have completed the training and answered honestly.</p>
+    <button type="button" class="btn-primary" id="submitBtn">Submit my answers</button>
+    <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+  </div>
+
+  <div class="result" id="resultArea">
+    <div class="scorecard" id="scorecard">
+      <div class="label">YOUR SCORE</div>
+      <div class="big" id="scoreBig">—</div>
+      <div class="verdict" id="scoreVerdict">—</div>
+      <div class="note" id="scoreNote">—</div>
+    </div>
+    <div class="card">
+      <h2>Next steps</h2>
+      <div id="nextSteps"></div>
+      <div style="margin-top:14px">
+        <button type="button" class="btn-primary" id="emailBtn">Email my result to Compliance (PDF attached)</button>
+        <button type="button" class="btn-secondary" id="retakeBtn">Retake the quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Heyokha Brothers Limited · 2026 Annual Compliance Training · CONFIDENTIAL · do not redistribute</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const sessionStart = new Date().toISOString();
+
+const QUESTIONS = [
+  {section:"cyber", q:"Your CEO WhatsApps you from a number you don't recognise asking you to urgently transfer HKD 480,000 to lawyers. What is the BEST first action?",
+   options:["Process the payment quickly — the CEO is senior and it's urgent","Reply on WhatsApp asking the CEO to confirm","Call the CEO on a known number from your contacts (NOT the WhatsApp number)","Wait until tomorrow and ask in person"],
+   answer:2, why:"Out-of-band verification using a number you already had is the only way to confirm. Replying on WhatsApp asks the scammer, not the CEO."},
+  {section:"reg", q:"Which of the following is one of Heyokha's three internal AI use rules?",
+   options:["Public AI tools are fine as long as you anonymise the data","Do NOT paste client / fund / non-public investment data into public AI tools","AI is only restricted for licensed staff","Use any AI tool that has a paid subscription"],
+   answer:1, why:"Public AI tools (ChatGPT, Claude.ai, Gemini, etc.) must not receive client, fund, or non-public investment data, regardless of intent."},
+  {section:"cyber", q:"A vendor emails from their real address, on the existing thread, asking to update bank details. The new account is at HSBC HK. What's REQUIRED before you pay?",
+   options:["Process the change — the email comes from the real vendor address","Reply on the same thread to confirm — that thread is authentic","Phone the vendor on a previously-known number to verify the change","Process the next invoice as a small test before fully switching"],
+   answer:2, why:"Vendor email accounts are routinely compromised. The non-negotiable rule is phone-callback to a previously known number."},
+  {section:"reg", q:"Who can file an internal Suspicious Transaction Report (STR) with Heyokha's MLRO?",
+   options:["Only the MLRO and Deputy MLRO","Only Compliance and Operations","Every staff member — and failure to report a known or suspected ML offence is a personal offence","Only licensed staff (Type 1/4/9)"],
+   answer:2, why:"Under the AMLO, the duty to file an STR is personal and applies to every staff member. Failure to report a known or suspected money-laundering offence is a personal offence."},
+  {section:"cyber", q:"You join a Microsoft Teams video call. Your CFO and two senior colleagues are on camera. The CFO instructs you to make a USD 8 million transfer. What do you do?",
+   options:["Process the transfer — you can see and hear everyone on video","Make a smaller test payment first","Pause the call, hang up, and call the CFO on her known mobile to verify","Process the transfer and send the CFO a written confirmation afterwards"],
+   answer:2, why:"Deepfake video conferences are the documented attack vector for the largest single cyber-fraud loss in HK history (USD 25M, Feb 2024)."},
+  {section:"cyber", q:"Someone calls claiming to be from IT and asks you to read out the 6-digit code that just arrived on your phone. The code DID just arrive. What do you do?",
+   options:["Read it out — IT needs it to fix your account","Refuse, hang up, and call IT directly on the firm's known number","Read out only the first three digits to be safe","Ask the caller to call back in 5 minutes"],
+   answer:1, why:"If a code arrives without an action YOU initiated, someone else just tried to log into your account. They need YOU to read it out to complete the takeover."},
+  {section:"reg", q:"What is the firm's rule on business communications via WhatsApp / WeChat / Signal?",
+   options:["Free to use — no restrictions","Only on approved channels with retention; off-channel comms is a global enforcement focus","WhatsApp only, not WeChat or Signal","Allowed but only for internal messages, never to clients"],
+   answer:1, why:"Business communications must be on approved channels with retention. Off-channel comms enforcement is a continuing global focus by the SFC and SEC."},
+  {section:"cyber", q:"Which of these is NOT a typical red flag for a phishing or social-engineering attempt?",
+   options:["The message asks you to keep the matter confidential","The message creates time pressure (\"by EOD\")","The message arrives via the channel the sender normally uses, with their usual vocabulary","The message asks you to bypass the usual approval process \"just this once\""],
+   answer:2, why:"A familiar channel and normal vocabulary is consistent with legitimate communication. Confidentiality, time pressure, and bypass requests are the strongest social-engineering signals."},
+  {section:"cyber", q:"You've just clicked a phishing link by mistake. What is the FIRST thing to do?",
+   options:["Wait and see if anything happens","Disconnect the device from the network and call IT immediately on a phone (not email)","Email IT and your manager to inform them","Run an antivirus scan and continue working"],
+   answer:1, why:"Disconnect to limit blast radius. CALL IT — do not email, because if your account is compromised the attacker may be reading your sent items."},
+  {section:"reg", q:"Which of the following is true about the Indonesia OJK perimeter for Jakarta-based staff?",
+   options:["Jakarta staff may freely market to Indonesian retail investors","Jakarta staff support a HK-licensed manager and do NOT solicit Indonesian retail investors or advise into Indonesia unless licensed there","OJK rules don't apply because Heyokha is HK-licensed","Indonesian PEP screening can be skipped if a HK officer signs off"],
+   answer:1, why:"Jakarta supports the HK-licensed manager and stays outside OJK-regulated activities. No solicitation of retail Indonesian investors; no investment advice into Indonesia unless licensed there."},
+  {section:"cyber", q:"Which of the following is an acceptable form of MFA for your work email?",
+   options:["Reusing your work password — you've memorised it","Using SMS codes only","Microsoft Authenticator with number-matching push approval","Signing up to receive codes via your personal Gmail"],
+   answer:2, why:"Password alone is not MFA. SMS is weak. Personal email isn't a second factor. Microsoft Authenticator with number-matching is the Heyokha baseline."},
+  {section:"cyber", q:"You receive a SMS from \"HKPost\" saying your parcel is held; click a link to pay HK$3.50 customs. You ARE expecting a parcel. What do you do?",
+   options:["Click the link — HK$3.50 is a small amount","Open the official Hong Kong Post app or website yourself and check there","Forward the SMS to a friend to see if they think it's real","Reply STOP to unsubscribe"],
+   answer:1, why:"Even when you ARE expecting a parcel, never click a link in an unsolicited SMS. Open the official app or website yourself."},
+  {section:"reg", q:"Where should you store work-related personal data (investor KYC, employee data, counterparty details)?",
+   options:["Personal Gmail / Yahoo as a backup is fine","Personal USB drives, as long as encrypted","Personal cloud storage (Dropbox, iCloud) if you set a password","Only on firm-issued, MDM-managed devices and firm-approved storage"],
+   answer:3, why:"Work personal data must live only on firm-issued, MDM-managed devices and firm-approved storage. Personal email, personal cloud, and personal USB drives are all prohibited under PDPO/PDP."},
+  {section:"cyber", q:"A colleague WhatsApps you asking for a screenshot of your Microsoft Authenticator code 'just for two seconds, my token died'. What do you do?",
+   options:["Send the screenshot — they're a colleague","Send only half the code","Refuse politely and tell them to reset their MFA via IT","Send the code but ask them to delete the message after"],
+   answer:2, why:"Never share an authenticator code with anyone, ever — including colleagues, including in person."},
+  {section:"cyber", q:"Why is rule 5 ('follow company-approved procedures at all times') critical even in genuinely urgent situations?",
+   options:["Procedures are mainly there to satisfy auditors","Real urgency rarely requires bypassing controls — and the cases where it 'does' are exactly when fraud succeeds","Procedures only apply to junior staff","Following procedures is optional if the CEO authorises it"],
+   answer:1, why:"Every Heyokha procedure exists because somewhere a firm lost real money when it was skipped. \"Just this once\" is the attacker's favourite phrase."}
+
+];
+const LETTERS = ["A","B","C","D"];
+
+const holder = document.getElementById("questionsHolder");
+QUESTIONS.forEach((qq, idx) => {
+  const div = document.createElement("div");
+  div.className = "qcard " + qq.section;
+  div.id = "q" + idx;
+  let optsHtml = "";
+  qq.options.forEach((opt, i) => {
+    const id = "q"+idx+"_o"+i;
+    optsHtml += `<div class="opt" data-q="${idx}" data-i="${i}">
+      <span class="letter">${LETTERS[i]}</span>
+      <input type="radio" name="q${idx}" id="${id}" value="${i}">
+      <label for="${id}">${opt}</label></div>`;
+  });
+  div.innerHTML = `<div class="qnum">QUESTION ${idx+1} OF 15</div>
+    <div class="qtext">${qq.q}</div><div class="opts">${optsHtml}</div>
+    <div class="review"><span class="label">WHY</span> <span class="whytext"></span></div>`;
+  holder.appendChild(div);
+});
+
+holder.addEventListener("change", e => {
+  if (e.target.matches('input[type="radio"]')) {
+    const card = e.target.closest(".qcard");
+    card.querySelectorAll(".opt").forEach(o => o.classList.remove("selected"));
+    e.target.closest(".opt").classList.add("selected");
+  }
+});
+holder.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt && !e.target.matches("input,label")) {
+    const radio = opt.querySelector('input[type="radio"]');
+    if (radio && !radio.disabled) { radio.checked = true; radio.dispatchEvent(new Event("change",{bubbles:true})); }
+  }
+});
+
+let lastResult = null;
+const errBanner = document.getElementById("errBanner");
+const resultArea = document.getElementById("resultArea");
+
+document.getElementById("submitBtn").addEventListener("click", () => {
+  const name = document.getElementById("staffName").value.trim();
+  const email = document.getElementById("staffEmail").value.trim();
+  const responses = [];
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const r = document.querySelector(`input[name="q${i}"]:checked`);
+    responses.push(r ? parseInt(r.value, 10) : null);
+  }
+  if (!name || !email || responses.some(r => r === null)) {
+    errBanner.classList.add("show");
+    errBanner.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  errBanner.classList.remove("show");
+
+  let correct = 0;
+  const detail = [];
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const ans = QUESTIONS[i].answer;
+    const got = responses[i];
+    const ok = got === ans;
+    if (ok) correct++;
+    detail.push({i:i+1,section:QUESTIONS[i].section,q:QUESTIONS[i].q,picked:got,pickedText:QUESTIONS[i].options[got],correct:ans,correctText:QUESTIONS[i].options[ans],ok,why:QUESTIONS[i].why});
+  }
+  const pass = correct >= 10;
+  const score = correct + " / 15";
+
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const d = detail[i];
+    const card = document.getElementById("q"+i);
+    const opts = card.querySelectorAll(".opt");
+    opts.forEach((o, oi) => {
+      o.classList.remove("selected");
+      const isPicked = oi === d.picked;
+      if (pass) {
+        if (oi === d.correct) o.classList.add("correct");
+        if (isPicked && d.ok) o.classList.add("picked-right");
+        if (isPicked && !d.ok) o.classList.add("picked-wrong");
+      } else {
+        if (isPicked && d.ok) o.classList.add("picked-right");
+        if (isPicked && !d.ok) o.classList.add("picked-wrong");
+      }
+      const lbl = o.querySelector("label");
+      if (isPicked && lbl && !lbl.querySelector(".badge")) {
+        const b = document.createElement("span");
+        b.className = "badge " + (d.ok ? "tick" : "cross");
+        b.textContent = d.ok ? "YOUR ANSWER" : "YOUR ANSWER";
+        lbl.appendChild(b);
+      }
+      o.querySelector('input').disabled = true;
+    });
+    if (pass) {
+      card.classList.add("reviewed-pass");
+      card.querySelector(".whytext").textContent = QUESTIONS[i].why;
+    }
+  }
+
+  const sc = document.getElementById("scorecard");
+  sc.className = "scorecard " + (pass ? "pass" : "fail");
+  document.getElementById("scoreBig").textContent = score;
+  document.getElementById("scoreVerdict").textContent = pass ? "PASSED" : "NOT YET PASSED";
+  document.getElementById("scoreNote").textContent = pass
+    ? "Pass mark is 10 / 15. Correct answers and rationale are now visible above."
+    : "Pass mark is 10 / 15. Correct answers are hidden until you pass. Review and retake when ready.";
+
+  const ns = document.getElementById("nextSteps");
+  if (pass) {
+    ns.innerHTML = `<p style="margin-top:0"><strong>Congratulations.</strong> You have completed the 2026 Compliance Training quiz.</p>
+      <ol><li>Click <strong>Email my result to Compliance (PDF attached)</strong>. The page generates a PDF of your full result and opens your email client with a brief summary. Attach the downloaded PDF and send.</li>
+      <li>Compliance will retain your result in the firm training register.</li></ol>`;
+  } else {
+    const wrongN = detail.filter(d => !d.ok).length;
+    ns.innerHTML = `<p style="margin-top:0"><strong>You did not pass on this attempt (${wrongN} wrong).</strong> You can retake.</p>
+      <p>For integrity, the correct answers are <strong>not revealed</strong> until you pass. Please review the training material and try again.</p>
+      <p style="margin-top:10px">Click <strong>Email my result to Compliance</strong> to log this attempt — they'll see your score and your selections (without the correct answers).</p>`;
+  }
+
+  lastResult = {
+    name, email, score, pass, correct, detail,
+    sessionStart,
+    timestamp: new Date().toISOString(),
+    office: document.getElementById("staffOffice").value,
+    func: document.getElementById("staffFunction").value,
+    attemptNum: (window._heyokhaAttempt = (window._heyokhaAttempt || 0) + 1)
+  };
+  resultArea.classList.add("show");
+  document.querySelector(".actions").style.display = "none";
+  resultArea.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+function showToast(html, ms){
+  const t = document.getElementById("toast");
+  t.innerHTML = html;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), ms || 7000);
+}
+
+function generatePDF(r) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit: "pt", format: "a4"});
+  const W = doc.internal.pageSize.getWidth();
+  const H = doc.internal.pageSize.getHeight();
+  let y = 48;
+  doc.setFillColor(31, 46, 84);
+  doc.rect(0, 0, W, 90, "F");
+  doc.setTextColor(184, 154, 62);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9);
+  doc.text("HEYOKHA BROTHERS LIMITED", 40, 38);
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(18);
+  doc.text("2026 Compliance Training — Quiz Result", 40, 64);
+  y = 120;
+  doc.setTextColor(31, 46, 84);
+  doc.setFontSize(11);
+  doc.setFont("helvetica", "bold");
+  doc.text("Staff member", 40, y);
+  doc.setFont("helvetica", "normal");
+  y += 16;
+  const rows = [
+    ["Name",       r.name],
+    ["Email",      r.email],
+    ["Office",     r.office],
+    ["Function",   r.func],
+    ["Session started", r.sessionStart],
+    ["Submitted",  r.timestamp],
+    ["Attempt #",  String(r.attemptNum || 1)],
+  ];
+  rows.forEach(([k,v]) => {
+    doc.setFont("helvetica", "bold"); doc.setTextColor(90,100,120); doc.text(k + ":", 40, y);
+    doc.setFont("helvetica", "normal"); doc.setTextColor(26,26,26); doc.text(String(v), 130, y);
+    y += 14;
+  });
+  y += 10;
+  const passColor = [46, 204, 113], failColor = [215, 38, 61];
+  doc.setFillColor(...(r.pass ? passColor : failColor));
+  doc.rect(40, y, W - 80, 64, "F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(11);
+  doc.text("YOUR SCORE", 56, y + 22);
+  doc.setFontSize(28); doc.text(r.score, 56, y + 50);
+  doc.setFontSize(14); doc.text(r.pass ? "PASSED" : "NOT YET PASSED — please retake", W - 56, y + 38, {align: "right"});
+  y += 90;
+  doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(31,46,84);
+  doc.text("Per-question summary", 40, y);
+  y += 8;
+  doc.setDrawColor(220,228,240); doc.line(40, y, W - 40, y);
+  y += 16;
+  doc.setFontSize(10);
+  r.detail.forEach((d) => {
+    if (y > H - 110) { doc.addPage(); y = 60; }
+    doc.setFont("helvetica","bold"); doc.setTextColor(31,46,84);
+    const qLines = doc.splitTextToSize("Q" + d.i + " [" + (d.section==="cyber"?"CYBER":"REG") + "]. " + d.q, W - 80);
+    doc.text(qLines, 40, y);
+    y += qLines.length * 12 + 4;
+    doc.setFont("helvetica","bold");
+    doc.setTextColor(d.ok ? 46 : 215, d.ok ? 204 : 38, d.ok ? 113 : 61);
+    doc.text(d.ok ? "OK" : "X", 40, y);
+    doc.setTextColor(26,26,26); doc.setFont("helvetica","normal");
+    const yourLines = doc.splitTextToSize("  Your answer: " + LETTERS[d.picked] + " — " + d.pickedText, W - 90);
+    doc.text(yourLines, 50, y);
+    y += yourLines.length * 12 + 2;
+    if (r.pass) {
+      if (!d.ok) {
+        doc.setTextColor(46,204,113); doc.setFont("helvetica","bold");
+        doc.text("OK", 40, y);
+        doc.setTextColor(26,26,26); doc.setFont("helvetica","normal");
+        const cLines = doc.splitTextToSize("  Correct answer: " + LETTERS[d.correct] + " — " + d.correctText, W - 90);
+        doc.text(cLines, 50, y);
+        y += cLines.length * 12 + 2;
+      }
+      doc.setTextColor(90,100,120); doc.setFont("helvetica","italic");
+      const wLines = doc.splitTextToSize("Why: " + d.why, W - 90);
+      doc.text(wLines, 50, y);
+      y += wLines.length * 12 + 10;
+    } else {
+      y += 6;
+      doc.setTextColor(150,150,150); doc.setFont("helvetica","italic");
+      doc.text("  Correct answer hidden until you pass the quiz.", 50, y);
+      y += 14;
+    }
+  });
+  if (y > H - 50) { doc.addPage(); y = 60; }
+  doc.setDrawColor(220,228,240); doc.line(40, H - 50, W - 40, H - 50);
+  doc.setTextColor(120,128,140); doc.setFontSize(8); doc.setFont("helvetica","italic");
+  doc.text("Heyokha Brothers Limited · 2026 Compliance Training · CONFIDENTIAL · do not redistribute", 40, H - 32);
+  doc.text("Auto-generated by the Heyokha online quiz page — please retain for the firm training register.", 40, H - 20);
+  return doc;
+}
+
+function safeFileName(s) { return String(s).replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 50); }
+
+document.getElementById("emailBtn").addEventListener("click", () => {
+  if (!lastResult) return;
+  const r = lastResult;
+  const doc = generatePDF(r);
+  const fname = "Heyokha2026Quiz_" + safeFileName(r.name) + "_" + r.score.replace(" / ","of") + (r.pass ? "_PASS" : "_RETAKE") + ".pdf";
+  doc.save(fname);
+
+  const subject = "2026 Compliance Training quiz result — " + r.name + " — " + r.score + (r.pass ? " (PASS)" : " (retake required)");
+  const briefBody = [
+    "Heyokha 2026 Compliance Training — online quiz result.",
+    "",
+    "Name:             " + r.name,
+    "Email:            " + r.email,
+    "Office:           " + r.office,
+    "Function:         " + r.func,
+    "Session started:  " + r.sessionStart,
+    "Submitted:        " + r.timestamp,
+    "Attempt #:        " + (r.attemptNum || 1),
+    "Score:            " + r.score + (r.pass ? "   [PASS]" : "   [FAIL — will retake]"),
+    "",
+    "*** Please attach the PDF file '" + fname + "' that just downloaded to your Downloads folder. ***",
+    "",
+    "Please retain this result and the attached PDF for the firm training register.",
+    "Thank you.",
+  ].join("\n");
+
+  const url = "mailto:compliance@heyokha-brothers.com?cc=" + encodeURIComponent(r.email)
+            + "&subject=" + encodeURIComponent(subject)
+            + "&body=" + encodeURIComponent(briefBody);
+  window.location.href = url;
+  showToast("PDF saved to your Downloads folder as <strong>" + fname + "</strong>.<br>Drag it into the email window before clicking Send.", 14000);
+});
+
+function resetQuiz(opts) {
+  opts = opts || {};
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const card = document.getElementById("q" + i);
+    if (!card) continue;
+    card.classList.remove("reviewed-pass");
+    const why = card.querySelector(".whytext");
+    if (why) why.textContent = "";
+    card.querySelectorAll(".opt").forEach(o => {
+      o.classList.remove("selected","correct","picked-right","picked-wrong");
+      const input = o.querySelector('input[type="radio"]');
+      if (input) { input.disabled = false; input.checked = false; }
+      const badge = o.querySelector(".badge");
+      if (badge) badge.remove();
+    });
+  }
+  document.getElementById("resultArea").classList.remove("show");
+  document.querySelector(".actions").style.display = "";
+  document.getElementById("errBanner").classList.remove("show");
+  lastResult = null;
+
+  if (opts.clearDetails) {
+    document.getElementById("staffName").value = "";
+    document.getElementById("staffEmail").value = "";
+    document.getElementById("staffOffice").selectedIndex = 0;
+    document.getElementById("staffFunction").selectedIndex = 0;
+  }
+  document.querySelector("#questionsHolder").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+document.getElementById("retakeBtn").addEventListener("click", () => {
+  resetQuiz({clearDetails: false});
+  showToast("Quiz reset. Your name &amp; email are kept.", 5000);
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  resetQuiz({clearDetails: true});
+  showToast("Form reset.", 4000);
+});
+</script>
+
+</body>
+</html>
